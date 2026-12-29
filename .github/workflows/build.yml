@@ -7,7 +7,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-i686 g++-mingw-w64-i686
       - run: |
-          cd sumber 2>/dev/null || true
+          unzip -o JepangCepuy_FX_v7_HD.zip -d mod
+          cd mod/sumber
           ls
           FLAG="-O2 -march=i686 -mfpmath=387 -mno-sse -ffreestanding -fno-builtin -fno-tree-loop-distribute-patterns -mstackrealign -mno-stack-arg-probe"
           i686-w64-mingw32-gcc $FLAG -c hd.c aura.c tangan.c
